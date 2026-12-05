@@ -81,33 +81,33 @@ const menuData: Record<MenuCategory, MenuData> = {
       {
         name: "Plat de Steak",
         description: "Steak de bœuf grillé à point",
-        price: "5 000 F",
+        price: "6 000 F",
       },
       {
         name: "Brochette Poulet Taouk",
         description: "Brochettes de poulet mariné à la libanaise",
-        price: "5 000 F",
+        price: "6 000 F",
         badge: "Libanais",
       },
       {
         name: "Plat de Viande Mélange",
         description: "Assortiment de viandes grillées",
-        price: "6 000 F",
+        price: "7 000 F",
       },
       {
         name: "1/2 Viande Mélange",
         description: "Demi-portion viandes mélangées",
-        price: "4 000 F",
+        price: "5 000 F",
       },
       {
         name: "Poulet Rôti + Frites",
         description: "Poulet rôti doré avec frites",
-        price: "7 500 F",
+        price: "8 500 F",
       },
       {
         name: "1/2 Poulet Rôti + Frites",
         description: "Demi-poulet rôti avec frites",
-        price: "4 500 F",
+        price: "5 000 F",
       },
       {
         name: "Riz Cantonnais Crevette",
@@ -117,27 +117,27 @@ const menuData: Record<MenuCategory, MenuData> = {
       {
         name: "Riz Cantonnais Viande",
         description: "Riz sauté à la viande hachée",
-        price: "2 500 F",
+        price: "3 000 F",
       },
       {
         name: "Riz Cantonnais Poulet",
         description: "Riz sauté au poulet",
-        price: "2 500 F",
+        price: "3 000 F",
       },
       {
         name: "Steak Crème Fraîche",
         description: "Steak nappé de crème fraîche",
-        price: "6 000 F",
+        price: "7 000 F",
       },
       {
         name: "Escalope Crème Fraîche",
         description: "Escalope de poulet à la crème",
-        price: "6 000 F",
+        price: "7 000 F",
       },
       {
         name: "Escalope",
         description: "Escalope de poulet grillée",
-        price: "5 000 F",
+        price: "6 000 F",
       },
       {
         name: "Plat de Frites Fromage",
@@ -396,7 +396,7 @@ const menuData: Record<MenuCategory, MenuData> = {
       {
         name: "Sandwich Hamburger",
         description: "Burger classique",
-        price: "2 500 F",
+        price: "3 000 F",
       },
       {
         name: "Plat Chicken + Frites",
@@ -406,7 +406,7 @@ const menuData: Record<MenuCategory, MenuData> = {
       {
         name: "Sandwich Chicken",
         description: "Burger au poulet",
-        price: "2 500 F",
+        price: "3 000 F",
       },
       {
         name: "Plat Saucisse Burger + Frites",
@@ -416,7 +416,7 @@ const menuData: Record<MenuCategory, MenuData> = {
       {
         name: "Sandwich Saucisse Burger",
         description: "Burger à la saucisse",
-        price: "2 500 F",
+        price: "3 000 F",
       },
     ],
   },

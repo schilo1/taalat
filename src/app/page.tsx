@@ -6,6 +6,7 @@ import Gallery from '@/components/Gallery';
 import Testimonials from '@/components/Testimonials';
 import Reservation from '@/components/Reservation';
 import Footer from '@/components/Footer';
+import PromoModal from '@/components/PromoModal';
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Testimonials />
       <Reservation />
       <Footer />
+      <PromoModal />
     </main>
   );
 }
