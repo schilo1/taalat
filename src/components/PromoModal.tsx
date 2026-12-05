@@ -20,6 +20,7 @@ const PROMO = {
   bouton: "Discuter sur WhatsApp",
   lien: `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
   delaiMs: 1500, // délai avant l'apparition
+  dureeMs: 5000, // fermeture automatique après 5 secondes
 };
 // ───────────────────────────────────────────────────────────────────────────
 
@@ -45,10 +46,12 @@ export default function PromoModal() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
+    const auto = setTimeout(() => setOpen(false), PROMO.dureeMs);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
+      clearTimeout(auto);
       document.body.style.overflow = prev;
     };
   }, [open]);
@@ -64,16 +67,25 @@ export default function PromoModal() {
       aria-labelledby="promo-titre"
     >
       <div
-        className="relative w-full max-w-md max-h-[95vh] overflow-y-auto bg-warm-black border border-gold/40 shadow-2xl"
+        className="relative w-full max-w-xs bg-warm-black border border-gold/40 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={() => setOpen(false)}
-          aria-label="Fermer"
-          className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-primary-red transition-colors"
+          aria-label="Fermer la publicité"
+          className="absolute -top-4 -right-4 z-10 flex items-center justify-center w-10 h-10 rounded-full bg-white text-black border-2 border-primary-red shadow-lg hover:bg-primary-red hover:text-white hover:scale-110 transition-all"
         >
-          <X size={18} />
+          <X size={22} strokeWidth={3} />
         </button>
+
+        {/* Barre de temps restant avant la fermeture automatique */}
+        <div className="h-1 w-full bg-white/10">
+          <div
+            className="h-full bg-gold origin-left"
+            style={{ animation: `promoTimer ${PROMO.dureeMs}ms linear forwards` }}
+          />
+        </div>
+        <style>{`@keyframes promoTimer { from { transform: scaleX(1); } to { transform: scaleX(0); } }`}</style>
 
         <a
           href={PROMO.lien}
@@ -84,21 +96,21 @@ export default function PromoModal() {
           <img
             src={PROMO.image}
             alt="SCHIZ TECH – conception de site internet"
-            className="w-full h-auto max-h-[45vh] object-contain bg-black"
+            className="w-full h-auto max-h-[30vh] object-contain bg-black"
           />
         </a>
 
-        <div className="p-6 md:p-8 text-center">
-          <p className="font-montserrat text-xs tracking-[0.3em] uppercase text-gold mb-3">
+        <div className="p-4 text-center">
+          <p className="font-montserrat text-[10px] tracking-[0.3em] uppercase text-gold mb-1">
             {PROMO.surtitre}
           </p>
           <h2
             id="promo-titre"
-            className="font-playfair text-2xl md:text-3xl text-cream mb-3"
+            className="font-playfair text-lg text-cream mb-2"
           >
             {PROMO.titre}
           </h2>
-          <p className="font-cormorant text-lg text-cream/80 mb-6">
+          <p className="font-cormorant text-sm text-cream/80 mb-4">
             {PROMO.texte}
           </p>
           <a
@@ -106,7 +118,7 @@ export default function PromoModal() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="inline-block w-full px-8 py-4 bg-[#25D366] text-white font-montserrat text-xs tracking-widest uppercase hover:bg-[#1da851] transition-colors"
+            className="inline-block w-full px-4 py-3 bg-[#25D366] text-white font-montserrat text-xs tracking-widest uppercase hover:bg-[#1da851] transition-colors"
           >
             {PROMO.bouton}
           </a>
